@@ -1,7 +1,19 @@
 @font-face{font-family:Vazirmatn;src:url(vazir.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:Journal;src:url(naskh.woff2) format('woff2');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
-html{scroll-padding-top:5rem}
+@media screen{
+ html{scroll-padding-top:calc(77px + 12px)}
+ .mast{position:sticky;top:0;z-index:1100;background:var(--paper,#f9f6ec)}
+ .mast::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;box-shadow:0 0 0 100vmax var(--paper,#f9f6ec);clip-path:inset(0 -100vmax)}
+ .skip:focus,.skip-link:focus{z-index:1101}
+}
+@media screen and (max-width:760px){
+ html{scroll-padding-top:calc(62px + 12px)}
+}
+@media screen and (max-width:359px){
+ .tour .mast nav{gap:4px}
+ .tour .mast .wordmark{font-size:14px;gap:4px}
+}
 body{margin:0;font:400 16px/1.95 Vazirmatn,Tahoma,sans-serif}
 button,input,select{font:inherit}
 button,summary{cursor:pointer}
