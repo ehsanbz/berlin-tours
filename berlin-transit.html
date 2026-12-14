@@ -76,17 +76,17 @@ function makeTourPreview() {
 }
 </script>
 <link rel="preload" href="assets/vazir.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/tours.css?v=2">
-<script src="assets/companion.js"></script>
+<link rel="stylesheet" href="assets/tours.css?v=3">
+<script src="assets/companion.js?v=3"></script>
 </head>
-<body class="tour"><header class="mast"><a class="wordmark" href="./index.html#transit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/></svg>تورهای برلین</a><nav aria-label="ابزار راهنما"><a href="#map-stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>نقشهٔ مسیر</a><button type="button" aria-label="چاپ راهنما" onclick="window.print()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>چاپ راهنما</button></nav></header>
+<body class="tour"><div class="tour-bars"><header class="mast"><a class="wordmark" href="./index.html#transit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/></svg>تورهای برلین</a><nav aria-label="ابزار راهنما"><a href="#map-stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>نقشهٔ مسیر</a><button type="button" aria-label="چاپ راهنما" onclick="window.print()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>چاپ راهنما</button></nav></header><nav class="jump" aria-label="بخش‌های راهنما"><div class="wrap"><a href="#transit-stops">توقف‌ها</a><a href="#transit-map">نقشه و مسیرها</a><a href="#transit-story">داستان توقف</a></div></nav></div>
 <div class="shell">
   <header class="masthead">
     <div><div class="kicker">یک شهر، هفت توقف، یک روایت</div><h1>مسیر تور حمل‌ونقل برلین</h1><p class="subtitle">از ایستگاه مرکزی تا یادمان اتصال پایانه‌ها؛ روی شمارهٔ هر توقف بزن و داستانش را بخوان.</p></div>
     
   </header>
-  <main class="layout">
-    <section class="map-card" aria-label="نقشهٔ تعاملی مسیر تور">
+  <main class="layout" id="transit-stops">
+    <section class="map-card" id="transit-map" aria-label="نقشهٔ تعاملی مسیر تور">
       <div class="map-bar"><div class="layers" aria-label="نمایش مسیرها"><button class="layer" id="toggle-walk" type="button" aria-pressed="true"><span class="swatch walk" aria-hidden="true"></span><span>پیاده‌روی</span></button><button class="layer" id="toggle-rail" type="button" aria-pressed="true"><span class="swatch" aria-hidden="true"></span><span>قطار S-Bahn</span></button></div><p>۷ توقف <span>· برای توضیحات کلیک کن</span></p></div>
       <div class="map-stage" id="map-stage">
         <svg id="map" class="map-svg" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="group" aria-label="نقشهٔ برلین با هفت توقف قابل انتخاب؛ برای جابه‌جایی از کلیدهای جهت و برای بزرگ‌نمایی از مثبت و منفی استفاده کنید">
@@ -201,6 +201,7 @@ if(window.routeCompanion){
    },
    more(row){selectStop(row.num);if(!mobile())$('#detail').scrollIntoView({block:'start'})}
  });
+ companion.host.querySelector('.pass-story').id='transit-story';
  companion.set(points.map(s=>({num:s.id,name:s.name,label:s.fa,summary:stopHistories[s.id-1],target:'detail',url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(DATA.points[String(s.id)].join(','))})));
 }
 $('#close-dialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)dialog.close()}});

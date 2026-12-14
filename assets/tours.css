@@ -2,13 +2,16 @@
 @font-face{font-family:Journal;src:url(naskh.woff2) format('woff2');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
 @media screen{
- html{scroll-padding-top:calc(77px + 12px)}
+ html{scroll-padding-top:calc(var(--bars-height,77px) + 12px)}
+ .tour-bars{position:sticky;top:0;z-index:1100;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 3px 12px #13284708}
+ .tour-bars .mast{position:static}
+ .tour-bars .mast::before{display:none}
  .mast{position:sticky;top:0;z-index:1100;background:var(--paper,#f9f6ec)}
  .mast::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;box-shadow:0 0 0 100vmax var(--paper,#f9f6ec);clip-path:inset(0 -100vmax)}
  .skip:focus,.skip-link:focus{z-index:1101}
 }
 @media screen and (max-width:760px){
- html{scroll-padding-top:calc(62px + 12px)}
+ html{scroll-padding-top:calc(var(--bars-height,62px) + 12px)}
 }
 @media screen and (max-width:359px){
  .tour .mast nav{gap:4px}
@@ -63,10 +66,11 @@ a{color:inherit;text-underline-offset:.25em}
 .tour .hero h1 span{display:inline-block;margin-inline-start:18px;font-size:18px}
 .tour .hero details{margin-top:7px;max-width:72ch}
 .tour .hero summary{font-size:14px;color:var(--accent-ink)}
-.tour .jump{z-index:5;position:static;background:transparent}
-.tour .jump .wrap{gap:8px 20px;padding-block:4px 11px}
-.tour .jump a{background:none;border:0;padding:4px 0;color:#314c76;font-weight:600;min-height:36px}
-.tour .jump a:hover{text-decoration:underline}
+.tour .jump{position:static;background:transparent;border:0}
+.tour .jump .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:0}
+.tour .jump a{display:inline-flex;align-items:center;text-decoration:none;background:none;border:0;border-radius:0;padding:4px 0;color:#314c76;font:600 14px/1.6 Vazirmatn,Tahoma,sans-serif;min-height:45px}
+.tour .jump a:is(:hover,:focus-visible,[aria-current="location"]){color:var(--accent-ink);box-shadow:inset 0 -2px currentColor}
+.tour .jump a:focus-visible{outline-offset:0}
 .tour main.wrap{padding-top:0}
 .tour .day-route,.tour .ess-map-card{padding:0;background:none;border:0}
 .tour .day-route>h3,.tour #map-title,.tour #map-title+p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
@@ -157,7 +161,6 @@ a{color:inherit;text-underline-offset:.25em}
  .mast nav{gap:12px}
  .mast a,.mast button{font-size:13px;gap:5px}
  .mast nav button{font-size:0;min-width:38px;justify-content:center;gap:0}
- .tour .jump .wrap{gap:3px 15px}
  .tour .hero,.tour .masthead{padding:16px 0 10px}
  .tour .hero h1 span{display:block;margin:4px 0 0}
  .tour .hero p,.tour .subtitle{font-size:14px}
@@ -180,8 +183,6 @@ a{color:inherit;text-underline-offset:.25em}
  .tour .day-route fieldset,.tour .ess-map-card fieldset{gap:6px}
  .tour .section-intro{gap:0}
 }
-.tour .wrap .jump .wrap{display:flex;flex-wrap:wrap;width:100%;margin:12px 0 0;padding:0;gap:4px 20px}
-.tour .wrap .jump .wrap a{text-decoration:none;display:inline-flex;align-items:center}
 .tour .section-intro{display:none}
 .tour .map-svg .marker-number,.tour .scale-label{font-family:Vazirmatn,Tahoma,sans-serif}
 .tour .pass-photo img[alt*="ساعت جهانی"]{object-position:center 73%}
@@ -193,19 +194,26 @@ a{color:inherit;text-underline-offset:.25em}
 .tour .rail-label{overflow-wrap:anywhere}
 .tour .rail-foot span{white-space:nowrap}
 @media(max-width:760px){
- .tour .jump .wrap{gap:4px 13px;padding-block:2px 6px}
+ .tour .jump .wrap{gap:0 clamp(10px,3vw,20px)}
  .tour .jump a{font-size:13px}
  .tour .hero,.tour .masthead{padding:10px 0}
  .tour .hero h1{font-size:24px}
  .tour .rail-list .rail-item{font-size:12px}
  .tour .day-route fieldset,.tour .ess-map-card fieldset{margin-block:10px}
  .tour .day-route,.tour .ess-map-card{margin-top:0}
- .tour .wrap .jump .wrap{margin-top:4px}
  .tour .facts:not(ul){font-size:13px;gap:5px 16px;padding:6px 0}
  .tour .rail-caption{font-size:13px}
  .tour .rail-label{line-height:1.55}
 }
+@media(max-width:480px){
+ .tour .jump .wrap{justify-content:space-between;gap:0 6px}
+ .tour .jump a span{display:none}
+}
+@media(max-width:370px){
+ .tour .jump a{font-size:12px}
+}
 @media print{
+ .tour .jump{display:none}
  .journal .spread article[hidden],.journal .spread article{display:grid!important;grid-template-columns:1fr 1fr;break-inside:avoid}
  .journal figure img{height:235px}
  .journal h2{font-size:27px}

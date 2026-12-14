@@ -41,14 +41,14 @@ body, button, input, select, textarea { font-family: Vazirmatn, Tahoma, "Segoe U
 .stop-popup{line-height:1.75;font-family:Vazirmatn,Tahoma,sans-serif}.stop-popup p{margin:.35rem 0 .45rem}.stop-popup-links{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.stop-popup-links a{font-weight:600}
 </style>
 <link rel="preload" href="assets/vazir.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/tours.css?v=2">
-<script src="assets/companion.js"></script>
+<link rel="stylesheet" href="assets/tours.css?v=3">
+<script src="assets/companion.js?v=3"></script>
 </head>
 <body class="tour">
 <a class="skip" href="#content">رفتن به محتوا</a>
-<header class="mast"><a class="wordmark" href="./index.html#family"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/></svg>تورهای برلین</a><nav aria-label="ابزار راهنما"><a href="#first-map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>نقشهٔ مسیر</a><button type="button" aria-label="چاپ راهنما" id="print-plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>چاپ راهنما</button></nav></header>
+<div class="tour-bars"><header class="mast"><a class="wordmark" href="./index.html#family"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/></svg>تورهای برلین</a><nav aria-label="ابزار راهنما"><a href="#first-map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>نقشهٔ مسیر</a><button type="button" aria-label="چاپ راهنما" id="print-plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>چاپ راهنما</button></nav></header><nav class="jump" aria-label="بخش‌های برنامه"><div class="wrap"><a href="#day-1">روز اول</a><a href="#day-2">روز دوم</a><a href="#holidays">تعطیلات</a><a href="#transport">ماشین و مترو</a></div></nav></div>
 <section class="hero"><div class="wrap"><p class="season">کریسمس · دسامبر ۲۰۲۶</p><h1>دو روز خانوادگی در برلین</h1></div></section>
-<nav class="jump" aria-label="بخش‌های برنامه"><div class="wrap"><a href="#day-1">روز اول</a><a href="#day-2">روز دوم</a><a href="#holidays">تعطیلات</a><a href="#transport">ماشین و مترو</a></div></nav>
+
 <main class="wrap" id="content"><section id="day-1"><h2>روز اول، از مرکز برلین تا بازار کریسمس</h2><section class="day-route" id="tour-day-one"><h3>مسیر روز اول روی نقشه</h3>
 <fieldset hidden><legend>حالت مسیر روز اول</legend><label><input type="radio" name="tour-day-one" value="0">همهٔ مسیر پیاده</label><label><input type="radio" name="tour-day-one" value="1" checked>بخشی با متروی U5</label></fieldset>
 <div class="route-map" id="first-map" hidden aria-label="مسیر روز اول روی نقشه"></div>
@@ -82,7 +82,7 @@ body, button, input, select, textarea { font-family: Vazirmatn, Tahoma, "Segoe U
 </div></div></details></div></section>
 <section id="day-2"><h2>روز دوم، از موزه تا کریسمس کنار قصر</h2><section class="day-route" id="tour-day-two"><h3>مسیر روز دوم روی نقشه</h3>
 <fieldset hidden><legend>انتخاب موزه برای روز دوم</legend><label><input type="radio" name="tour-day-two" value="0" checked>Deutsches Technikmuseum | موزهٔ تکنیک</label><label><input type="radio" name="tour-day-two" value="1">Museum für Naturkunde | تاریخ طبیعی</label></fieldset>
-<div class="route-map" hidden aria-label="مسیر روز دوم روی نقشه"></div>
+<div class="route-map" id="second-map" hidden aria-label="مسیر روز دوم روی نقشه"></div>
 <p class="route-legend" hidden><span><i></i> پیاده</span><span><i class="transit"></i> حمل‌ونقل عمومی</span></p>
 <p class="route-summary" aria-live="polite">از موزهٔ تکنیک یا اسپکتروم تا Möckernbrücke پیاده، بعد U7 تا Richard-Wagner-Platz و ادامهٔ پیاده تا قصر و بازار.</p>
 <div class="links route-links"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Deutsches%20Technikmuseum%2C%20Berlin&amp;destination=Weihnachtsmarkt%20Schloss%20Charlottenburg%2C%20Berlin&amp;travelmode=transit">مسیریابی از موزهٔ تکنیک تا بازار</a></div>
@@ -111,7 +111,7 @@ body, button, input, select, textarea { font-family: Vazirmatn, Tahoma, "Segoe U
 </div></div></details></div></section>
 <section id="holidays"><h2>اگر سفرتان با تعطیلات هم‌زمان شد</h2><section class="day-route" id="tour-holiday"><h3>مسیر جایگزین تعطیلات روی نقشه</h3>
 
-<div class="route-map" hidden aria-label="مسیر جایگزین تعطیلات روی نقشه"></div>
+<div class="route-map" id="holiday-map" hidden aria-label="مسیر جایگزین تعطیلات روی نقشه"></div>
 <p class="route-legend" hidden><span><i></i> پیاده</span><span><i class="transit"></i> حمل‌ونقل عمومی</span></p>
 <p class="route-summary" aria-live="polite">از آکواریوم تا بازارِ کنار کلیسای یادبود حدود ۴۰۰ متر پیاده است.</p>
 <div class="links route-links"><a class="map" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aquarium%20Berlin%2C%20Berlin&amp;destination=Breitscheidplatz%2C%20Berlin&amp;travelmode=walking">آکواریوم تا بازار و کلیسای یادبود</a></div>

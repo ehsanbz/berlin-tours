@@ -1,3 +1,51 @@
+// Keep section anchors clear of both bars, including when labels wrap.
+document.addEventListener('DOMContentLoaded', () => {
+  const bars = document.querySelector('.tour-bars');
+  if (!bars) return;
+  const mastMap = bars.querySelector('.mast a[href^="#"]');
+  const sections = [...bars.querySelectorAll('.jump a')].map(link => ({
+    link, target: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.target);
+  const dailyMaps = {'day-1':'first-map', 'day-2':'second-map', holidays:'holiday-map'};
+  const family = !!document.getElementById('first-map');
+  let height, pending = false, previous;
+  function update() {
+    pending = false;
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const visible = sections.filter(({target}) => target.getBoundingClientRect().top <= height + 32);
+    // The map and stop list can start at the same height on a wide screen.
+    const selected = visible.find(({link,target}) =>
+      link.hash === location.hash && target.getBoundingClientRect().top >= height - 2
+    );
+    const active = selected || (atEnd ? sections.at(-1) : visible.at(-1));
+    if (previous === active) return;
+    previous = active;
+    for (const section of sections) {
+      if (section === active) section.link.setAttribute('aria-current','location');
+      else section.link.removeAttribute('aria-current');
+    }
+    if (family && mastMap) {
+      const id = dailyMaps[active?.target.id] || 'first-map';
+      if (mastMap.hash !== '#' + id) mastMap.hash = id;
+      mastMap.setAttribute('aria-label', document.getElementById(id).getAttribute('aria-label'));
+    }
+  }
+  function measure() {
+    height = Math.ceil(bars.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--bars-height', height + 'px');
+    update();
+  }
+  measure();
+  new ResizeObserver(measure).observe(bars);
+  window.addEventListener('hashchange', update);
+  window.addEventListener('scroll', () => {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(update);
+    }
+  }, {passive:true});
+});
+
 /* The guide and its map share the same ordered set of stops. */
 function routeCompanion({before, media, title, caption, choose, more, locate}) {
   const fa = n => new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(n);
