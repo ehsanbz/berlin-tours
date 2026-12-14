@@ -14,7 +14,7 @@
 @media print{@page{size:A4;margin:15mm}body{background:white;color:#111;font-size:10pt;line-height:1.75}.wrap{max-width:none;padding:0}.topbar,.toplinks,.skip-link,.stop-nav,.stop-panel,.detail-line,.story-actions,.section-intro .muted,.route-note{display:none!important}.hero{padding:0 0 12px}.hero h1{font-size:24pt}.hero h1 span{font-size:15pt}.hero p{font-size:10pt}.facts{padding:8px 0;font-size:10pt;gap:6px 18px}.section-intro{margin-top:16px}h2{font-size:15pt}h3{font-size:12pt}.explorer{display:block;break-inside:avoid}.map-column{width:100%;max-width:150mm;margin:auto}.map-stage{height:155mm!important}.geo-map{height:155mm!important}.reading-grid{display:block;break-before:page;padding-top:16px}.reading-grid>section{margin-bottom:24px}.guide{break-before:page}.guide details{break-inside:avoid;display:block}.guide details>*{display:block!important}.guide summary{padding:12px 0}.guide summary:after{display:none}.guide-content{padding:0 0 14px}.guide-content p{margin:6px 0}.guide-content .sources,.sources{font-size:8pt}.optional-list{display:block}.optional-list article{break-inside:avoid}.footer{font-size:8pt}a{color:#111}#flieger-walk .map-pin{border-color:white}#flieger-walk .map-footer{font-size:8pt}}
 </style>
 <!-- D3 v7.9.0, Copyright 2010–2023 Mike Bostock. ISC license; license text embedded below. -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
 <style>
 body, button, input, select, textarea { font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; }
 </style>
@@ -72,14 +72,17 @@ function makeTourPreview() {
   };
 }
 </script>
+<link rel="preload" href="assets/vazir.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/tours.css">
+<script src="assets/companion.js"></script>
 </head>
-<body><nav aria-label="تورهای برلین" style="max-width:1200px;margin:auto;padding:12px 24px"><a href="./index.html">← بازگشت به همهٔ تورها</a></nav>
+<body class="tour"><header class="mast"><a class="wordmark" href="./index.html#fliegerkiez"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h8a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h8"/></svg>تورهای برلین</a><nav aria-label="ابزار راهنما"><a href="#flight-map"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>نقشهٔ مسیر</a><button type="button" aria-label="چاپ راهنما" id="print-tour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>چاپ راهنما</button></nav></header>
 <a class="skip-link" href="#full-guide">رفتن به متن راهنما</a>
 <div class="wrap">
-<header class="topbar"><div class="brand">قدم‌زدن در تاریخ برلین<br><span class="muted ltr">Neu-Tempelhof · Fliegerkiez</span></div><nav class="toplinks" aria-label="بخش‌های راهنما"><a href="#map-section">نقشه و توقف‌ها</a><a href="#history">تاریخ محله</a><a href="#full-guide">متن راهنما</a><button type="button" class="print-button" id="print-tour">چاپ راهنما</button></nav></header>
-<section class="hero"><p class="eyebrow">راهنمای فارسی پیاده‌روی · حدود ۱۸۷۰ تا امروز</p><h1>فلایگرکیتس<span>از میدان مشق تا باغ‌شهر</span></h1><p>این پیاده‌روی پیشنهادی، تاریخ زمین و محلهٔ نوتمپلهوف را از حدود ۱۵۰ سال پیش تا امروز دنبال می‌کند: از میدان نظامی و تفریحی تمپلهوف تا طرح یک محلهٔ مرفه، سپس باغ‌شهرِ خانه‌های کم‌ارتفاع و باغچه‌دار. در طول مسیر، معماری مسکونی، مدرسه، کلیسا، بیمارستان و فضای سبز را کنار سرگذشت ساکنان می‌خوانیم. نام خیابان‌ها ما را به سیاست حافظه و دورهٔ نازی می‌رسانند؛ نشانی خانه‌ها به داستان آزار، کمک‌رسانی و پایان نبرد برلین. این برنامه برای بازدید بیرونی طراحی شده است و با استراحت، گفت‌وگو و توضیح مفصل تاریخ و معماری، حدود ۳ تا ۳٫۵ ساعت زمان می‌خواهد.</p></section>
+
+<section class="hero"><p class="eyebrow">راهنمای فارسی پیاده‌روی · حدود ۱۸۷۰ تا امروز</p><h1>فلایگرکیتس<span>از میدان مشق تا باغ‌شهر</span></h1><details><summary>دربارهٔ این پیاده‌روی</summary><p>این پیاده‌روی پیشنهادی، تاریخ زمین و محلهٔ نوتمپلهوف را از حدود ۱۵۰ سال پیش تا امروز دنبال می‌کند: از میدان نظامی و تفریحی تمپلهوف تا طرح یک محلهٔ مرفه، سپس باغ‌شهرِ خانه‌های کم‌ارتفاع و باغچه‌دار. در طول مسیر، معماری مسکونی، مدرسه، کلیسا، بیمارستان و فضای سبز را کنار سرگذشت ساکنان می‌خوانیم. نام خیابان‌ها ما را به سیاست حافظه و دورهٔ نازی می‌رسانند؛ نشانی خانه‌ها به داستان آزار، کمک‌رسانی و پایان نبرد برلین. این برنامه برای بازدید بیرونی طراحی شده است و با استراحت، گفت‌وگو و توضیح مفصل تاریخ و معماری، حدود ۳ تا ۳٫۵ ساعت زمان می‌خواهد.</p></details></section>
 <div class="facts" aria-label="اطلاعات اصلی تور"><span><strong>۱۰</strong> توقف</span><span><strong>حدود ۳٫۱ کیلومتر</strong> پیاده‌روی</span><span><strong>۳ تا ۳٫۵ ساعت</strong> با روایت و استراحت</span><span>شروع: <bdi>Dudenstraße 9</bdi></span><span>پایان: نزدیک <bdi>S/U Tempelhof</bdi></span></div>
-<section id="map-section" aria-label="نقشه و اطلاعات توقف‌ها">
+<nav class="jump"><div class="wrap"><a href="#map-section">نقشه و توقف‌ها</a><a href="#history">تاریخ محله</a><a href="#full-guide">متن راهنما</a></div></nav><section id="map-section" aria-label="نقشه و اطلاعات توقف‌ها">
 <div class="section-intro"><h2>مسیر را دنبال کنید</h2><span class="muted">با انتخاب شمارهٔ هر توقف، داستان و نشانی آن را ببینید.</span></div>
 <div id="flieger-walk" dir="rtl">
 <style>
@@ -115,12 +118,12 @@ function makeTourPreview() {
 </style>
 <div class="explorer">
 <div class="map-column">
-<div class="map-stage"><svg class="geo-map" role="img" aria-label="نقشه خیابان‌های نوتمپلهوف با مسیر پیاده‌روی از شمال به جنوب و ده توقف شماره‌دار"><title>مسیر تور فارسی Fliegerkiez</title><desc>از ورودی شمالی نزدیک Platz der Luftbrücke تا دروازهٔ جنوبی نزدیک ایستگاه Tempelhof؛ خیابان‌ها و ساختمان‌ها از OpenStreetMap.</desc></svg><div class="map-pins"></div><section class="tour-stop-preview" id="tour-stop-preview" hidden aria-labelledby="preview-title">
+<div class="map-stage" id="flight-map"><svg class="geo-map" role="img" aria-label="نقشه خیابان‌های نوتمپلهوف با مسیر پیاده‌روی از شمال به جنوب و ده توقف شماره‌دار"><title>مسیر تور فارسی Fliegerkiez</title><desc>از ورودی شمالی نزدیک Platz der Luftbrücke تا دروازهٔ جنوبی نزدیک ایستگاه Tempelhof؛ خیابان‌ها و ساختمان‌ها از OpenStreetMap.</desc></svg><div class="map-pins"></div><section class="tour-stop-preview" id="tour-stop-preview" hidden aria-labelledby="preview-title">
 <div class="preview-heading"><h3 id="preview-title" aria-live="polite"></h3><button class="preview-close" type="button" aria-label="بستن پیش‌نمایش">×</button></div>
 <p class="preview-history"></p>
 <div class="preview-actions"><a class="preview-details">جزئیات کامل توقف</a><a class="preview-map" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Google Maps ↗</bdi></a></div>
 </section></div>
-<div class="map-footer"><span>خط سبز: مسیر پیشنهادی · شمال ↑</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+<div class="map-footer"><span>خط آبی: مسیر پیشنهادی · شمال ↑</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
 <p class="route-note">مسیر بر پایهٔ راه‌های ثبت‌شده در نقشه است و هنوز پیمایش میدانی نشده؛ بعضی بخش‌ها پله دارند. نشانگرها محل تقریبی توقف کنار بنا را نشان می‌دهند.</p>
 <div class="detail-line" hidden><span class="selected-title"></span><span class="address"></span><a class="selected-link"></a></div>
 </div>
@@ -179,7 +182,7 @@ function makeTourPreview() {
       group.append('g').selectAll('path').data(data.route.features).join('path').attr('class','walk-halo').attr('d',path);
       const routes=group.append('g').selectAll('path').data(data.route.features).join('path').attr('class','walk-line').attr('d',path);
       routes.each(function(){const length=this.getTotalLength();if(length<35)return;const a=this.getPointAtLength(length*.55),b=this.getPointAtLength(length*.55+2);const angle=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;group.append('path').attr('class','direction-mark').attr('d','M-5,-5 L5,0 L-5,5 Z').attr('transform',`translate(${a.x},${a.y}) rotate(${angle})`);});
-      const offsets={1:[-18,0],2:[-20,-5],3:[-22,-4],4:[-25,-12],5:[-15,15],6:[-10,-27],7:[20,24],8:[19,-17],9:[-20,8],10:[-17,0]};
+      const offsets={1:[-3,0],2:[-27,0],3:[-22,-4],4:[-25,-12],5:[-15,15],6:[-10,-27],7:[20,24],8:[19,-17],9:[-20,8],10:[-17,0]};
       for(const s of data.stops){
         const [px,py]=projection(s.coordinates),off=offsets[s.id];const x=Math.max(20,Math.min(width-20,px+off[0])),y=Math.max(20,Math.min(height-20,py+off[1]));
         group.append('line').attr('class','pin-leader').attr('x1',px).attr('y1',py).attr('x2',x).attr('y2',y);
@@ -224,10 +227,21 @@ function render(id){current=id;const s=data.stops.find(s=>s.id===id),point=geo.s
 function select(id){root.querySelector('.stop-choice[data-stop="'+id+'"]').click()}
 const stopPreview=makeTourPreview();
 const stopHistories=["این ورودی از طرح بلندپروازانهٔ ۱۹۱۱ خبر می‌دهد؛ زمانی که بخشی از میدان نظامی و تفریحی تمپلهوف برای ساخت محله آماده شد.","در ۲ مهٔ ۱۹۴۵ فرمان توقف نبرد برلین در همین خانه امضا شد. این خانه بخشی از داستان کارل گرونوالد، نوجوان یهودیِ محله، را هم در خود دارد.","فریتس بروینینگ کلیسای گرد را در ۱۹۲۷ تا ۱۹۲۸ طراحی کرد. کلیسا پس از آسیب‌های جنگ بازسازی شد و کنار حلقهٔ سبز محله قرار دارد.","مدرسه از ۱۹۲۷ تا ۱۹۲۹ ساخته شد. برج ساعت و تراس‌های آموزشی آن بخشی از طرحی بودند که علم را به زندگی روزمرهٔ دانش‌آموزان نزدیک می‌کرد.","بیمارستان سنت یوزف در ۱۹۲۷ تا ۱۹۲۸ ساخته شد. سقف‌های بلند و فرم کاخ‌مانندش آن را از مدرسهٔ هم‌دوره متمایز می‌کند.","این میدان قلب باغ‌شهر است. فوارهٔ لک‌لک را ارنست زگر در ۱۹۳۱ ساخت و طرحش تصویری از زندگی خانوادگیِ مطلوب آن دوره است.","فریتس بروینینگ، معمار اصلی باغ‌شهر، از ۱۹۲۴ تا ۱۹۴۴ در این خانه زندگی می‌کرد. خانه جایی است برای دیدن نسبت باغچه، خیابان و معماری او.","خانه‌های این بخش از نخستین ساختمان‌های باغ‌شهر در ۱۹۲۰ تا ۱۹۲۲ هستند. باغچه‌ها برای کشت و زندگی روزمره هم به کار می‌آمدند.","در دوران نازی، الیزابت آبگ و خواهرش یولی از این خانه به افراد تحت تعقیب کمک می‌کردند و برایشان پناه، غذا و پول فراهم می‌کردند.","در خروجی جنوبی، تغییر مقیاس خانه‌ها را می‌شود دید. طرح اولیه ساختمان‌های بلندترِ پیرامونی را مانند جداره‌ای دور باغ‌شهر تصور می‌کرد."];
+let companion;
+if(window.routeCompanion){
+ const explorer=root.querySelector('.explorer'),column=root.querySelector('.map-column');
+ explorer.classList.add('enhanced');
+ companion=routeCompanion({
+   before:column,media:column,title:'از ورودی شمالی تا تمپلهوف',caption:'باغ‌شهر نوتمپلهوف',
+   choose(row){stopPreview.hide();select(row.num)}
+ });
+ companion.set(geo.stops.map((s,i)=>({num:s.id,name:s.address,label:s.title,summary:stopHistories[i],target:'guide-'+s.id,url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address+', Berlin')})));
+}
 root.addEventListener('tour:stop',event=>{
  const {id,trigger}=event.detail;
  render(id);
- if(!trigger)return;
+ companion?.show(id-1);
+ if(!trigger){stopPreview.hide();return;}
  const stop=data.stops.find(item=>item.id===id);
  const point=geo.stops.find(item=>item.id===id);
  stopPreview.show({id,name:stop.title,summary:stopHistories[id-1],url:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point.address+', Berlin'),target:'#guide-'+id,trigger,onDetails(action){
